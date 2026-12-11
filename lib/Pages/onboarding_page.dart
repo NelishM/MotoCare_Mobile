@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:moto_care/Pages/onboarding_screen_one.dart';
-import 'package:moto_care/Pages/onboarding_screen_two.dart';
-import 'package:moto_care/Pages/onboarding_screen_three.dart';
+import 'package:moto_care/Pages/onboarding_screen_one_page.dart';
+import 'package:moto_care/Pages/onboarding_screen_two_page.dart';
+import 'package:moto_care/Pages/onboarding_screen_three_page.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});

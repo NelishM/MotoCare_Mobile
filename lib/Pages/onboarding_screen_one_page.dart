@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:moto_care/Pages/onboarding_screen_two.dart';
+import 'package:moto_care/Pages/onboarding_screen_two_page.dart';
 
 class OnboardingScreenOne extends StatelessWidget {
   const OnboardingScreenOne({super.key});
