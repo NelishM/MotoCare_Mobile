@@ -29,4 +29,38 @@ void main() {
 
     expect(find.text('Welcome to MotoCare'), findsOneWidget);
   });
+
+  testWidgets('dashboard bottom navigation switches between screens', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: DashboardPage()));
+
+    expect(find.text('Welcome to MotoCare'), findsOneWidget);
+    await tester.tap(find.text('Workshops'));
+    await tester.pumpAndSettle();
+    expect(
+      find.byWidgetPredicate(
+        (widget) => widget is BottomNavigationBar && widget.currentIndex == 1,
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Bookings'));
+    await tester.pumpAndSettle();
+    expect(
+      find.byWidgetPredicate(
+        (widget) => widget is BottomNavigationBar && widget.currentIndex == 2,
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Garage'));
+    await tester.pumpAndSettle();
+    expect(
+      find.byWidgetPredicate(
+        (widget) => widget is BottomNavigationBar && widget.currentIndex == 3,
+      ),
+      findsOneWidget,
+    );
+  });
 }
