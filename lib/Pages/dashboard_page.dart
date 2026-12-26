@@ -22,23 +22,49 @@ class _DashboardPageState extends State<DashboardPage> {
   ];
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('MotoCare')),
-    body: IndexedStack(index: _selectedIndex, children: _screens),
-    bottomNavigationBar: BottomNavigationBar(
-      currentIndex: _selectedIndex,
-      selectedItemColor: const Color(0xFF4A90E2),
-      onTap: (index) => setState(() => _selectedIndex = index),
-      type: BottomNavigationBarType.fixed,
-      items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-        BottomNavigationBarItem(icon: Icon(Icons.build), label: 'Workshops'),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.calendar_month),
-          label: 'Bookings',
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF7F8FA),
+      body: IndexedStack(index: _selectedIndex, children: _screens),
+      bottomNavigationBar: Container(
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          border: Border(top: BorderSide(color: Color(0xFFE1E4E8))),
         ),
-        BottomNavigationBarItem(icon: Icon(Icons.garage), label: 'Garage'),
-      ],
-    ),
-  );
+        child: BottomNavigationBar(
+          currentIndex: _selectedIndex,
+          selectedItemColor: const Color(0xFF173B63),
+          unselectedItemColor: const Color(0xFF6D7A8A),
+          selectedFontSize: 13,
+          unselectedFontSize: 13,
+          elevation: 0,
+          backgroundColor: Colors.white,
+          onTap: (index) => setState(() => _selectedIndex = index),
+          type: BottomNavigationBarType.fixed,
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.dashboard_outlined),
+              activeIcon: Icon(Icons.dashboard),
+              label: 'Dashboard',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.build_outlined),
+              activeIcon: Icon(Icons.build),
+              label: 'Workshops',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.calendar_month_outlined),
+              activeIcon: Icon(Icons.calendar_month),
+              label: 'Bookings',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.garage_outlined),
+              activeIcon: Icon(Icons.garage),
+              label: 'Garage',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

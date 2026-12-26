@@ -22,12 +22,12 @@ void main() {
       ),
     );
 
-    await tester.enterText(find.byType(TextFormField).at(0), 'not-an-email');
-    await tester.enterText(find.byType(TextFormField).at(1), 'any-password');
+    await tester.enterText(find.byType(TextField).at(0), 'not-an-email');
+    await tester.enterText(find.byType(TextField).at(1), 'any-password');
     await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome to MotoCare'), findsOneWidget);
+    expect(find.text('Hello, Nelish Maharjan'), findsOneWidget);
   });
 
   testWidgets('dashboard bottom navigation switches between screens', (
@@ -35,7 +35,7 @@ void main() {
   ) async {
     await tester.pumpWidget(const MaterialApp(home: DashboardPage()));
 
-    expect(find.text('Welcome to MotoCare'), findsOneWidget);
+    expect(find.text('Hello, Nelish Maharjan'), findsOneWidget);
     await tester.tap(find.text('Workshops'));
     await tester.pumpAndSettle();
     expect(
