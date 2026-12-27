@@ -40,10 +40,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.byWidgetPredicate(
-        (widget) => widget is BottomNavigationBar && widget.currentIndex == 1,
+        (widget) => widget is BottomNavigationBar && widget.currentIndex == 0,
       ),
       findsOneWidget,
     );
+    expect(find.text('Find Workshops'), findsNWidgets(2));
+    await tester.enterText(find.byType(TextField), 'Lalitpur');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Alex Motorcycle Service'), findsOneWidget);
+    expect(find.textContaining('Jay Auto Workshop'), findsNothing);
 
     await tester.tap(find.text('Bookings'));
     await tester.pumpAndSettle();
@@ -58,7 +63,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.byWidgetPredicate(
-        (widget) => widget is BottomNavigationBar && widget.currentIndex == 3,
+        (widget) => widget is BottomNavigationBar && widget.currentIndex == 1,
       ),
       findsOneWidget,
     );

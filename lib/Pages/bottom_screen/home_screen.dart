@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final VoidCallback? onFindWorkshop;
+
+  const HomeScreen({super.key, this.onFindWorkshop});
 
   @override
   Widget build(BuildContext context) {
@@ -171,7 +173,7 @@ class HomeScreen extends StatelessWidget {
                               const SizedBox(width: 10),
                               Expanded(
                                 child: OutlinedButton(
-                                  onPressed: () {},
+                                  onPressed: onFindWorkshop,
                                   style: OutlinedButton.styleFrom(
                                     foregroundColor: const Color(0xFF111111),
                                     side: const BorderSide(

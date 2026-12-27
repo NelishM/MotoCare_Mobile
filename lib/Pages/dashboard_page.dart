@@ -12,13 +12,13 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
-  int _selectedIndex = 0;
+  int _selectedIndex = 3;
 
-  static const List<Widget> _screens = [
-    HomeScreen(),
-    WorkshopsScreen(),
-    BookingsScreen(),
-    GarageScreen(),
+  List<Widget> get _screens => [
+    const WorkshopsScreen(),
+    const GarageScreen(),
+    const BookingsScreen(),
+    HomeScreen(onFindWorkshop: () => setState(() => _selectedIndex = 0)),
   ];
 
   @override
@@ -43,14 +43,14 @@ class _DashboardPageState extends State<DashboardPage> {
           type: BottomNavigationBarType.fixed,
           items: const [
             BottomNavigationBarItem(
-              icon: Icon(Icons.dashboard_outlined),
-              activeIcon: Icon(Icons.dashboard),
-              label: 'Dashboard',
-            ),
-            BottomNavigationBarItem(
               icon: Icon(Icons.build_outlined),
               activeIcon: Icon(Icons.build),
               label: 'Workshops',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.garage_outlined),
+              activeIcon: Icon(Icons.garage),
+              label: 'Garage',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.calendar_month_outlined),
@@ -58,9 +58,9 @@ class _DashboardPageState extends State<DashboardPage> {
               label: 'Bookings',
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.garage_outlined),
-              activeIcon: Icon(Icons.garage),
-              label: 'Garage',
+              icon: Icon(Icons.dashboard_outlined),
+              activeIcon: Icon(Icons.dashboard),
+              label: 'Dashboard',
             ),
           ],
         ),
