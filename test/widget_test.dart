@@ -40,7 +40,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.byWidgetPredicate(
-        (widget) => widget is BottomNavigationBar && widget.currentIndex == 0,
+        (widget) => widget is BottomNavigationBar && widget.currentIndex == 1,
       ),
       findsOneWidget,
     );
@@ -63,7 +63,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.byWidgetPredicate(
-        (widget) => widget is BottomNavigationBar && widget.currentIndex == 1,
+        (widget) => widget is BottomNavigationBar && widget.currentIndex == 3,
       ),
       findsOneWidget,
     );
