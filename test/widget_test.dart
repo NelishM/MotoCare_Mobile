@@ -69,7 +69,7 @@ void main() {
     );
   });
 
-  testWidgets('workshop booking appears in upcoming and can be cancelled', (
+  testWidgets('bookings can be viewed, cancelled, and filtered', (
     tester,
   ) async {
     await tester.pumpWidget(const MaterialApp(home: DashboardPage()));
@@ -86,14 +86,30 @@ void main() {
     await tester.tap(find.text('Confirm Booking'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Jay Auto Workshop'), findsOneWidget);
-    expect(find.text('Pending'), findsOneWidget);
-    await tester.tap(find.text('Cancel booking'));
+    expect(find.textContaining('Jay Auto Workshop'), findsOneWidget);
+    expect(find.textContaining('Pending'), findsOneWidget);
+    expect(find.textContaining('Awaiting workshop quote'), findsOneWidget);
+    await tester.tap(find.text('View Details'));
+    await tester.pumpAndSettle();
+    expect(find.text('Booking details'), findsOneWidget);
+    await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
 
-    expect(find.text('No upcoming bookings'), findsOneWidget);
-    await tester.tap(find.text('History'));
+    await tester.ensureVisible(find.text('Cancel'));
+    await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
-    expect(find.text('Cancelled'), findsOneWidget);
+    await tester.tap(find.text('Cancel booking').last);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Cancelled'), findsOneWidget);
+    await tester.tap(find.text('Active'));
+    await tester.pumpAndSettle();
+    expect(find.text('No active bookings'), findsOneWidget);
+    await tester.tap(find.text('Completed'));
+    await tester.pumpAndSettle();
+    expect(find.text('No completed bookings'), findsOneWidget);
+    await tester.tap(find.text('All'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Cancelled'), findsOneWidget);
   });
 }

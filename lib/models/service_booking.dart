@@ -1,4 +1,4 @@
-enum BookingStatus { pending, cancelled }
+enum BookingStatus { pending, confirmed, completed, cancelled }
 
 class ServiceBooking {
   final int id;
@@ -7,6 +7,7 @@ class ServiceBooking {
   final String motorcycle;
   final String service;
   final DateTime scheduledAt;
+  final int? costInNpr;
   final BookingStatus status;
 
   const ServiceBooking({
@@ -16,6 +17,7 @@ class ServiceBooking {
     required this.motorcycle,
     required this.service,
     required this.scheduledAt,
+    this.costInNpr,
     this.status = BookingStatus.pending,
   });
 
@@ -27,6 +29,7 @@ class ServiceBooking {
       motorcycle: motorcycle,
       service: service,
       scheduledAt: scheduledAt,
+      costInNpr: costInNpr,
       status: status ?? this.status,
     );
   }

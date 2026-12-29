@@ -24,6 +24,7 @@ class _DashboardPageState extends State<DashboardPage> {
       bookings: _bookings,
       onFindWorkshop: () => setState(() => _selectedIndex = 1),
       onCancelBooking: _cancelBooking,
+      onCompleteBooking: _completeBooking,
     ),
     const GarageScreen(),
   ];
@@ -58,10 +59,18 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   void _cancelBooking(ServiceBooking booking) {
+    _updateBookingStatus(booking, BookingStatus.cancelled);
+  }
+
+  void _completeBooking(ServiceBooking booking) {
+    _updateBookingStatus(booking, BookingStatus.completed);
+  }
+
+  void _updateBookingStatus(ServiceBooking booking, BookingStatus status) {
     setState(() {
       final index = _bookings.indexWhere((item) => item.id == booking.id);
       if (index >= 0) {
-        _bookings[index] = booking.copyWith(status: BookingStatus.cancelled);
+        _bookings[index] = booking.copyWith(status: status);
       }
     });
   }
