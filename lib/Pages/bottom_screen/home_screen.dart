@@ -151,7 +151,7 @@ class HomeScreen extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: ElevatedButton(
-                                  onPressed: () {},
+                                  onPressed: onFindWorkshop,
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: const Color(0xFF164B7A),
                                     foregroundColor: Colors.white,

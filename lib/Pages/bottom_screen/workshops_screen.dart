@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 class WorkshopsScreen extends StatefulWidget {
-  const WorkshopsScreen({super.key});
+  final void Function(String workshopName, String workshopLocation)
+  onBookWorkshop;
+
+  const WorkshopsScreen({super.key, required this.onBookWorkshop});
 
   @override
   State<WorkshopsScreen> createState() => _WorkshopsScreenState();
@@ -216,15 +219,10 @@ class _WorkshopsScreenState extends State<WorkshopsScreen> {
                               ),
                             );
                           },
-                          onBook: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  'Booking request started for ${workshop.name}',
-                                ),
-                              ),
-                            );
-                          },
+                          onBook: () => widget.onBookWorkshop(
+                            workshop.name,
+                            workshop.location,
+                          ),
                         ),
                       ),
                     ),

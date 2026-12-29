@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:moto_care/Pages/bottom_screen/bookings_screen.dart';
+import 'package:moto_care/Pages/bottom_screen/booking_form_sheet.dart';
 import 'package:moto_care/Pages/bottom_screen/garage_screen.dart';
 import 'package:moto_care/Pages/bottom_screen/home_screen.dart';
 import 'package:moto_care/Pages/bottom_screen/workshops_screen.dart';
+import 'package:moto_care/models/service_booking.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -13,13 +15,56 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage> {
   int _selectedIndex = 0;
+  final List<ServiceBooking> _bookings = [];
 
   List<Widget> get _screens => [
     HomeScreen(onFindWorkshop: () => setState(() => _selectedIndex = 1)),
-    const WorkshopsScreen(),
-    const BookingsScreen(),
+    WorkshopsScreen(onBookWorkshop: _startBooking),
+    BookingsScreen(
+      bookings: _bookings,
+      onFindWorkshop: () => setState(() => _selectedIndex = 1),
+      onCancelBooking: _cancelBooking,
+    ),
     const GarageScreen(),
   ];
+
+  Future<void> _startBooking(
+    String workshopName,
+    String workshopLocation,
+  ) async {
+    final booking = await showModalBottomSheet<ServiceBooking>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: BookingFormSheet(
+          workshopName: workshopName,
+          workshopLocation: workshopLocation,
+        ),
+      ),
+    );
+    if (!mounted || booking == null) return;
+
+    setState(() {
+      _bookings.insert(0, booking);
+      _selectedIndex = 2;
+    });
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Booking request added.')));
+  }
+
+  void _cancelBooking(ServiceBooking booking) {
+    setState(() {
+      final index = _bookings.indexWhere((item) => item.id == booking.id);
+      if (index >= 0) {
+        _bookings[index] = booking.copyWith(status: BookingStatus.cancelled);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

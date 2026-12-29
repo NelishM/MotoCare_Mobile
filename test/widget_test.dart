@@ -68,4 +68,32 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('workshop booking appears in upcoming and can be cancelled', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: DashboardPage()));
+
+    await tester.tap(find.text('Workshops'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Book Service').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Book a service'), findsOneWidget);
+    await tester.ensureVisible(find.text('09:00 AM'));
+    await tester.tap(find.text('09:00 AM'));
+    await tester.ensureVisible(find.text('Confirm Booking'));
+    await tester.tap(find.text('Confirm Booking'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Jay Auto Workshop'), findsOneWidget);
+    expect(find.text('Pending'), findsOneWidget);
+    await tester.tap(find.text('Cancel booking'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('No upcoming bookings'), findsOneWidget);
+    await tester.tap(find.text('History'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cancelled'), findsOneWidget);
+  });
 }
