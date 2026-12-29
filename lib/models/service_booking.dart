@@ -8,9 +8,9 @@ class ServiceBooking {
   final String service;
   final DateTime scheduledAt;
   final int? costInNpr;
-  final BookingStatus status;
+  BookingStatus status;
 
-  const ServiceBooking({
+  ServiceBooking({
     required this.id,
     required this.workshopName,
     required this.workshopLocation,
@@ -20,19 +20,6 @@ class ServiceBooking {
     this.costInNpr,
     this.status = BookingStatus.pending,
   });
-
-  ServiceBooking copyWith({BookingStatus? status}) {
-    return ServiceBooking(
-      id: id,
-      workshopName: workshopName,
-      workshopLocation: workshopLocation,
-      motorcycle: motorcycle,
-      service: service,
-      scheduledAt: scheduledAt,
-      costInNpr: costInNpr,
-      status: status ?? this.status,
-    );
-  }
 }
 
 String formatBookingDate(DateTime dateTime) {

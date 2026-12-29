@@ -17,27 +17,18 @@ class BookingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final allBookings = [
-      ...bookings,
-    ]..sort((first, second) => second.scheduledAt.compareTo(first.scheduledAt));
-    final activeBookings =
-        bookings
-            .where(
-              (booking) =>
-                  booking.status == BookingStatus.pending ||
-                  booking.status == BookingStatus.confirmed,
-            )
-            .toList()
-          ..sort(
-            (first, second) => first.scheduledAt.compareTo(second.scheduledAt),
-          );
-    final completedBookings =
-        bookings
-            .where((booking) => booking.status == BookingStatus.completed)
-            .toList()
-          ..sort(
-            (first, second) => second.scheduledAt.compareTo(first.scheduledAt),
-          );
+    final allBookings = bookings;
+    final activeBookings = <ServiceBooking>[];
+    final completedBookings = <ServiceBooking>[];
+
+    for (final booking in bookings) {
+      if (booking.status == BookingStatus.pending ||
+          booking.status == BookingStatus.confirmed) {
+        activeBookings.add(booking);
+      } else if (booking.status == BookingStatus.completed) {
+        completedBookings.add(booking);
+      }
+    }
 
     return DefaultTabController(
       length: 3,
@@ -221,21 +212,12 @@ class _BookingList extends StatelessWidget {
             booking.status == BookingStatus.pending ||
             booking.status == BookingStatus.confirmed;
         final isPast = !booking.scheduledAt.isAfter(DateTime.now());
-        final statusLabel = switch (booking.status) {
-          BookingStatus.pending => 'Pending',
-          BookingStatus.confirmed => 'Confirmed',
-          BookingStatus.completed => 'Completed',
-          BookingStatus.cancelled => 'Cancelled',
-        };
-        final statusColor = switch (booking.status) {
-          BookingStatus.pending => const Color(0xFF9A6700),
-          BookingStatus.confirmed => const Color(0xFF137333),
-          BookingStatus.completed => const Color(0xFF137333),
-          BookingStatus.cancelled => const Color(0xFF667085),
-        };
-        final costLabel = booking.costInNpr == null
-            ? 'Awaiting workshop quote'
-            : 'NPR ${booking.costInNpr}';
+        final statusLabel = _getStatusLabel(booking.status);
+        final statusColor = _getStatusColor(booking.status);
+        String costLabel = 'Awaiting workshop quote';
+        if (booking.costInNpr != null) {
+          costLabel = 'NPR ${booking.costInNpr}';
+        }
 
         return Container(
           padding: const EdgeInsets.all(16),
@@ -353,12 +335,11 @@ class _BookingList extends StatelessWidget {
   }
 
   void _showDetails(BuildContext context, ServiceBooking booking) {
-    final statusLabel = switch (booking.status) {
-      BookingStatus.pending => 'Pending',
-      BookingStatus.confirmed => 'Confirmed',
-      BookingStatus.completed => 'Completed',
-      BookingStatus.cancelled => 'Cancelled',
-    };
+    final statusLabel = _getStatusLabel(booking.status);
+    String costLabel = 'Awaiting workshop quote';
+    if (booking.costInNpr != null) {
+      costLabel = 'NPR ${booking.costInNpr}';
+    }
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -381,12 +362,7 @@ class _BookingList extends StatelessWidget {
               value: formatBookingDate(booking.scheduledAt),
             ),
             const SizedBox(height: 10),
-            _BookingInfoRow(
-              label: 'Cost',
-              value: booking.costInNpr == null
-                  ? 'Awaiting workshop quote'
-                  : 'NPR ${booking.costInNpr}',
-            ),
+            _BookingInfoRow(label: 'Cost', value: costLabel),
             const SizedBox(height: 10),
             _BookingInfoRow(label: 'Status', value: statusLabel),
           ],
@@ -399,6 +375,29 @@ class _BookingList extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+String _getStatusLabel(BookingStatus status) {
+  if (status == BookingStatus.pending) {
+    return 'Pending';
+  } else if (status == BookingStatus.confirmed) {
+    return 'Confirmed';
+  } else if (status == BookingStatus.completed) {
+    return 'Completed';
+  } else {
+    return 'Cancelled';
+  }
+}
+
+Color _getStatusColor(BookingStatus status) {
+  if (status == BookingStatus.pending) {
+    return const Color(0xFF9A6700);
+  } else if (status == BookingStatus.confirmed ||
+      status == BookingStatus.completed) {
+    return const Color(0xFF137333);
+  } else {
+    return const Color(0xFF667085);
   }
 }
 
@@ -415,23 +414,28 @@ class _BookingInfoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text.rich(
-      TextSpan(
-        style: const TextStyle(fontSize: 15, color: Color(0xFF111111)),
-        children: [
-          TextSpan(
-            text: '$label: ',
-            style: const TextStyle(
-              fontFamily: 'OpenSansBold',
-              fontWeight: FontWeight.w700,
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '$label: ',
+          style: const TextStyle(
+            fontFamily: 'OpenSansBold',
+            fontWeight: FontWeight.w700,
+            fontSize: 15,
+            color: Color(0xFF111111),
+          ),
+        ),
+        Expanded(
+          child: Text(
+            value,
+            style: TextStyle(
+              fontSize: 15,
+              color: valueColor ?? const Color(0xFF111111),
             ),
           ),
-          TextSpan(
-            text: value,
-            style: TextStyle(color: valueColor ?? const Color(0xFF111111)),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

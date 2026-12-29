@@ -48,7 +48,8 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
       ),
     );
-    if (!mounted || booking == null) return;
+    if (!mounted) return;
+    if (booking == null) return;
 
     setState(() {
       _bookings.insert(0, booking);
@@ -59,19 +60,14 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   void _cancelBooking(ServiceBooking booking) {
-    _updateBookingStatus(booking, BookingStatus.cancelled);
+    setState(() {
+      booking.status = BookingStatus.cancelled;
+    });
   }
 
   void _completeBooking(ServiceBooking booking) {
-    _updateBookingStatus(booking, BookingStatus.completed);
-  }
-
-  void _updateBookingStatus(ServiceBooking booking, BookingStatus status) {
     setState(() {
-      final index = _bookings.indexWhere((item) => item.id == booking.id);
-      if (index >= 0) {
-        _bookings[index] = booking.copyWith(status: status);
-      }
+      booking.status = BookingStatus.completed;
     });
   }
 

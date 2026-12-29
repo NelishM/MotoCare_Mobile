@@ -65,15 +65,21 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
       return;
     }
 
-    final timeParts = _selectedTime!.split(RegExp(r'[: ]'));
-    var hour = int.parse(timeParts[0]);
-    final minute = int.parse(timeParts[1]);
-    if (timeParts[2] == 'PM' && hour != 12) hour += 12;
-    if (timeParts[2] == 'AM' && hour == 12) hour = 0;
+    final timeParts = _selectedTime!.split(' ');
+    final hourAndMinute = timeParts[0].split(':');
+    var hour = int.parse(hourAndMinute[0]);
+    final minute = int.parse(hourAndMinute[1]);
+
+    if (timeParts[1] == 'PM' && hour != 12) {
+      hour += 12;
+    }
+    if (timeParts[1] == 'AM' && hour == 12) {
+      hour = 0;
+    }
 
     Navigator.of(context).pop(
       ServiceBooking(
-        id: DateTime.now().microsecondsSinceEpoch,
+        id: DateTime.now().millisecondsSinceEpoch,
         workshopName: widget.workshopName,
         workshopLocation: widget.workshopLocation,
         motorcycle: _motorcycleController.text.trim(),
@@ -92,6 +98,18 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
   @override
   Widget build(BuildContext context) {
     final sheetHeight = MediaQuery.sizeOf(context).height * 0.9;
+    final serviceItems = <DropdownMenuItem<String>>[];
+    for (final service in _services) {
+      serviceItems.add(
+        DropdownMenuItem<String>(value: service, child: Text(service)),
+      );
+    }
+
+    final timeChips = <Widget>[];
+    for (final time in _timeSlots) {
+      timeChips.add(_buildTimeChip(time));
+    }
+
     return Container(
       height: sheetHeight,
       decoration: const BoxDecoration(
@@ -164,10 +182,12 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                           controller: _motorcycleController,
                           textCapitalization: TextCapitalization.words,
                           decoration: _inputDecoration('e.g. Yamaha FZ V3'),
-                          validator: (value) =>
-                              value == null || value.trim().isEmpty
-                              ? 'Enter your motorcycle'
-                              : null,
+                          validator: (value) {
+                            if (value == null || value.trim().isEmpty) {
+                              return 'Enter your motorcycle';
+                            }
+                            return null;
+                          },
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -176,14 +196,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                         child: DropdownButtonFormField<String>(
                           value: _selectedService,
                           decoration: _inputDecoration('Select a service'),
-                          items: _services
-                              .map(
-                                (service) => DropdownMenuItem(
-                                  value: service,
-                                  child: Text(service),
-                                ),
-                              )
-                              .toList(),
+                          items: serviceItems,
                           onChanged: (service) {
                             if (service != null) {
                               setState(() => _selectedService = service);
@@ -215,29 +228,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                         child: Wrap(
                           spacing: 8,
                           runSpacing: 8,
-                          children: _timeSlots.map((time) {
-                            final selected = time == _selectedTime;
-                            return ChoiceChip(
-                              label: Text(time),
-                              selected: selected,
-                              onSelected: (_) =>
-                                  setState(() => _selectedTime = time),
-                              selectedColor: const Color(0xFF164B7A),
-                              labelStyle: TextStyle(
-                                color: selected
-                                    ? Colors.white
-                                    : const Color(0xFF111111),
-                              ),
-                              side: BorderSide(
-                                color: selected
-                                    ? const Color(0xFF164B7A)
-                                    : const Color(0xFFAEB5BE),
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                            );
-                          }).toList(),
+                          children: timeChips,
                         ),
                       ),
                     ],
@@ -273,6 +264,29 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildTimeChip(String time) {
+    final selected = time == _selectedTime;
+    return ChoiceChip(
+      label: Text(time),
+      selected: selected,
+      onSelected: (isSelected) {
+        if (isSelected) {
+          setState(() {
+            _selectedTime = time;
+          });
+        }
+      },
+      selectedColor: const Color(0xFF164B7A),
+      labelStyle: TextStyle(
+        color: selected ? Colors.white : const Color(0xFF111111),
+      ),
+      side: BorderSide(
+        color: selected ? const Color(0xFF164B7A) : const Color(0xFFAEB5BE),
+      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
     );
   }
 
