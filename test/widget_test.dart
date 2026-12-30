@@ -67,6 +67,30 @@ void main() {
       ),
       findsOneWidget,
     );
+    expect(find.text('Yamaha FZ V3'), findsOneWidget);
+    expect(find.text('Honda CB Hornet 160R'), findsOneWidget);
+  });
+
+  testWidgets('garage adds a bike from the form', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: DashboardPage()));
+
+    await tester.tap(find.text('Garage'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add Bike'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Add a bike'), findsOneWidget);
+    await tester.enterText(find.byType(TextFormField).at(0), 'KTM');
+    await tester.enterText(find.byType(TextFormField).at(1), 'Duke 200');
+    await tester.enterText(find.byType(TextFormField).at(2), '2024');
+    await tester.enterText(find.byType(TextFormField).at(3), '3200');
+    await tester.enterText(find.byType(TextFormField).at(4), 'BA 12 PA 3456');
+    await tester.tap(find.text('Save Bike'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('KTM Duke 200'), findsOneWidget);
+    expect(find.textContaining('BA 12 PA 3456'), findsOneWidget);
+    expect(find.text('3 bikes in your garage'), findsOneWidget);
   });
 
   testWidgets('bookings can be viewed, cancelled, and filtered', (
